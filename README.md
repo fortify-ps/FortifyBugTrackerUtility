@@ -47,7 +47,8 @@ Prerequisites
 In order to retrieve the source code and build the project, you will need to have the following tools installed:
 
 * Git client
-* Maven 3.x
+* JDK 17 or newer, with `JAVA_HOME` pointing to the JDK installation
+* Maven 3.9.0 or newer
 
 ### Fortify Client API dependencies
 Development/snapshot versions of this project (i.e. the master branch or other non-release branches) may depend on
@@ -93,6 +94,19 @@ Once all prerequisites have been met, you can use the following commands to buil
 Once completed, build output like executable JAR file, sample configuration files, and the 
 binary distribution zip file, can be found in the bugtracker/target directory.
 
+Fortify scanning
+----
+The [FoD workflow](.github/workflows/fod_scan.yml) runs on pushes to `master` and can also
+be started manually. It uses `fortify/github-action@v3` directly, with SAST, SCA and
+Aviator auditing enabled on `https://ams.fortify.com/`, and publishes results to GitHub
+code scanning.
+
+Configure the `OSS_FOD_TENANT`, `OSS_FOD_USER` and `OSS_FOD_PAT` GitHub Actions secrets
+with a tenant, user and personal access token authorized to create/configure releases
+and run scans. SCA and Aviator require the corresponding tenant entitlements.
+The FoD application/release defaults to `<GitHub organization>/<repository>:<branch>`.
+The former `OSS_FOD_RELEASE_ID`, `OSS_FOD_API_URL` and `OSS_FOD_BASE_URL` secrets are
+no longer used.
 
 # Licensing
 

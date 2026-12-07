@@ -1,5 +1,5 @@
 # Usage
-In order to run the utility, you will need to have a Java 8 Runtime Environment installed. After unpacking the release zip file you can get usage information by running the following command:
+In order to run the utility, you will need to have a Java 17 or newer Runtime Environment installed. After unpacking the release zip file you can get usage information by running the following command:
 
 `java -jar FortifyBugTrackerUtility-[version].jar -help`
 

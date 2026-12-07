@@ -13,8 +13,16 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: mvn clean package
-        env:
-          MAVEN_OPTS: --add-opens=java.base/java.lang=ALL-UNNAMED
+      - name: Smoke-test packaged application
+        working-directory: bugtracker/target
+        shell: bash
+        run: |
+          jars=(FortifyBugTrackerUtility-*.jar)
+          test "${#jars[@]}" -eq 1
+          java -jar "${jars[0]}" -help
+          for config in ../config/*.xml; do
+            java -jar "${jars[0]}" -configFile "$config" -help
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: build-artifacts
