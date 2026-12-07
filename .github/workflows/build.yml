@@ -7,12 +7,23 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-java@v1
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
         with:
-          java-version: 1.8
-      - run: mvn clean package
-      - uses: actions/upload-artifact@v2
+          distribution: temurin
+          java-version: '17'
+      - run: ./mvnw --batch-mode --no-transfer-progress clean package
+      - name: Smoke-test packaged application
+        working-directory: bugtracker/target
+        shell: bash
+        run: |
+          jars=(FortifyBugTrackerUtility-*.jar)
+          test "${#jars[@]}" -eq 1
+          java -jar "${jars[0]}" -help
+          for config in ../config/*.xml; do
+            java -jar "${jars[0]}" -configFile "$config" -help
+          done
+      - uses: actions/upload-artifact@v7
         with:
           name: build-artifacts
           path: bugtracker/target/*-dist.zip

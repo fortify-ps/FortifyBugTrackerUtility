@@ -23,11 +23,15 @@
   CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS 
   IN THE SOFTWARE.
 -->
-<project name="FortifyBugTrackerUtility">
-  <bannerLeft>
-    <name>FortifyBugTrackerUtility</name>
-    <href>https://github.com/fortify-ps/FortifyBugTrackerUtility</href>
-  </bannerLeft>
+<site xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0 https://maven.apache.org/xsd/site-2.0.0.xsd"
+      name="FortifyBugTrackerUtility">
+  <bannerLeft name="FortifyBugTrackerUtility" href="https://github.com/fortify-ps/FortifyBugTrackerUtility"/>
+  <skin>
+    <groupId>org.apache.maven.skins</groupId>
+    <artifactId>maven-fluido-skin</artifactId>
+    <version>2.1.0</version>
+  </skin>
   <body>
     <menu name="FortifyBugTrackerUtility">
       <item name="Introduction" href="index.html"/>
@@ -67,4 +71,4 @@
       <item name="JavaDoc" href="apidocs/index.html"/>
     </menu>
   </body>
-</project>
+</site>

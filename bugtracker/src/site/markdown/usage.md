@@ -1,7 +1,9 @@
 # Usage
-In order to run the utility, you will need to have a Java 8 Runtime Environment installed. After unpacking the release zip file you can get usage information by running the following command:
+In order to run the utility, you will need to have a Java 17 or newer Runtime Environment installed. After unpacking the release zip file you can get usage information by running the following command:
 
 `java -jar FortifyBugTrackerUtility-[version].jar -help`
+
+The executable JAR declares the native access required by its bundled terminal and storage libraries on Java 24 and newer. No additional JVM flags are needed when using `java -jar`.
 
 In order to do any useful work, the utility requires a configuration file. The utility comes bundled with multiple sample configuration files for different use cases. Currently there are configuration files to submit issues from either FoD or SSC to Jira, CSV File, ALM Octane, RSA Archer, and Azure DevOps. 
 
