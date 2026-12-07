@@ -12,7 +12,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: mvn clean package
+      - run: ./mvnw --batch-mode --no-transfer-progress clean package
       - name: Smoke-test packaged application
         working-directory: bugtracker/target
         shell: bash
