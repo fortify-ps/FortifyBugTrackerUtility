@@ -56,13 +56,13 @@
 			<dependency>
 				<groupId>org.mapdb</groupId>
 				<artifactId>mapdb</artifactId>
-				<version>3.0.8</version>
+				<version>3.1.0</version>
 				<scope>compile</scope>
 			</dependency>
 			<dependency>
 				<groupId>org.jline</groupId>
 				<artifactId>jline-terminal</artifactId>
-				<version>3.10.0</version>
+				<version>4.7.1</version>
 				<scope>compile</scope>
 			</dependency>
 		</dependencies>
@@ -133,5 +133,18 @@
 			<artifactId>commons-collections4</artifactId>
 		</dependency>
 	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessors>
+						<annotationProcessor>org.apache.logging.log4j.core.config.plugins.processor.PluginProcessor</annotationProcessor>
+					</annotationProcessors>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
 	<description>This module provides functionality for running pre-defined processes as configured in a Spring configuration file from the command line. This includes the Main command-line invocation handler class, ProcessRunner-related classes for setting up processes and process context, and various Processor implementations that can be used to define a process.</description>
 </project>

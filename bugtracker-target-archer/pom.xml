@@ -78,7 +78,7 @@
 		<dependency>
 			<groupId>com.sun.xml.messaging.saaj</groupId>
 			<artifactId>saaj-impl</artifactId>
-			<version>3.0.4</version>
+			<version>3.0.6</version>
 		</dependency>
 	</dependencies>
 	<description>This module provides functionality for submitting issues to Archer. This includes setting up a connection to Archer, an Archer-specific Context interface, and processors for actually submitting issues to Archer.</description>
